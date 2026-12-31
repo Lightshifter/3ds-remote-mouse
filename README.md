@@ -8,7 +8,7 @@ Turns the New Nintendo 3DS into a wireless trackpad and keyboard for a PC runnin
 
 - **Version:** 1.0
 - **Title ID:** `000400000F3B7800`
-- **Console:** New Nintendo 3DS only. Tested on a New Nintendo 3DS XL.
+- **Console:** New Nintendo 3DS only. Confirmed working on a New Nintendo 3DS XL.
 - **Author:** Lightshifter
 - **License:** MIT
 
@@ -100,10 +100,14 @@ The updated 3DS app no longer connects to that custom receiver.
 
     make clean
     make
-    make preview
+    make screenshots-host
     python3 verify_cia.py
-    python3 -m unittest -v test_official.py
+    python3 -m unittest -v check_official.py
 
 ## Third-party notices
 
 The app code is MIT licensed (see LICENSE). It is built with devkitARM and libctru (zlib license). The bitmap fonts are rasterised from Barlow (and, where used, Rajdhani or Marcellus), which are licensed under the SIL Open Font License 1.1; see licenses/OFL-1.1.txt.
+
+## Disclaimer
+
+Unofficial homebrew, use at your own risk. Not affiliated with Nintendo.

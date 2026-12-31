@@ -6,7 +6,7 @@ ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -std=gnu11 -O2 -Wall -Wextra -Werror -ffunction-sections -fdata-sections $(ARCH) -D__3DS__ -I$(DEVKITPRO)/libctru/include
 SPECS := 3dsx.specs
 
-.PHONY: all clean assets preview
+.PHONY: all clean assets screenshots-host
 all: Remote-Mouse-3DS.cia Remote-Mouse-3DS.3dsx
 
 assets:
@@ -34,10 +34,10 @@ Remote-Mouse-3DS.cia: build/remote-mouse.elf remote-mouse.rsf icon.icn banner.bn
 Remote-Mouse-3DS.3dsx: build/remote-mouse.elf icon.icn
 	3dsxtool build/remote-mouse.elf $@ --smdh=icon.icn
 
-preview: source/main.c source/fonts.h preview.c
+screenshots-host: source/main.c source/fonts.h host_render.c
 	mkdir -p build
-	gcc -std=gnu11 -O2 -Wall -Wextra -Werror -DHOST_PREVIEW preview.c -lm -o build/preview
-	./build/preview
+	gcc -std=gnu11 -O2 -Wall -Wextra -Werror -DHOST_PREVIEW host_render.c -lm -o build/screenshots-host
+	./build/screenshots-host
 
 clean:
 	rm -rf build Remote-Mouse-3DS.cia Remote-Mouse-3DS.3dsx icon.icn banner.bnr

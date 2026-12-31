@@ -182,7 +182,7 @@ class OfficialTests(unittest.TestCase):
             "-DRM_DISCOVERY_PORT_1=%d" % cls.d1,
             "-DRM_DISCOVERY_PORT_2=%d" % cls.d2,
             '-DCONFIG_PATH="%s"' % cls.config,
-            "tests_official_client.c", "-lm", "-o", cls.binary
+            "checks_official_client.c", "-lm", "-o", cls.binary
         ], cwd=ROOT, check=True)
 
     @classmethod
